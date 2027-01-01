@@ -1,6 +1,6 @@
 # Shift Three
 
-A local two-player tic-tac-toe variant. Each player has three pawns. After all six pawns are placed, players must move an existing pawn to any empty cell. Every turn lasts five seconds.
+A local two-player tic-tac-toe variant. Each player has three pawns. After all six pawns are placed, players must move an existing pawn to any empty cell. Every turn lasts twenty seconds.
 
 ## Rules
 

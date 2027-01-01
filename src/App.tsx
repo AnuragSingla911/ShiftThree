@@ -130,7 +130,7 @@ export default function App() {
             <div className="hero-board">
               <Board game={game} validDestinations={[]} onCellClick={() => undefined} />
               <div className="hero-copy">
-                <p>Three pawns each. Place, then shift. Five seconds a turn.</p>
+                <p>Three pawns each. Place, then shift. Twenty seconds a turn.</p>
                 <button type="button" className="btn btn-primary btn-lg" onClick={startGame}>
                   Start Game
                 </button>

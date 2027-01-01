@@ -30,7 +30,7 @@ export function HowToPlay({ open, onClose }: HowToPlayProps) {
           <li>When all six pawns are down, the movement phase begins automatically.</li>
           <li>Movement: select one of your pawns, then move it to any empty cell. Distance does not matter.</li>
           <li>You may change your selection before confirming a destination. You cannot move, capture, or swap with the other player’s pawns.</li>
-          <li>Each turn lasts 5 seconds. If time runs out, that player loses immediately.</li>
+          <li>Each turn lasts 20 seconds. If time runs out, that player loses immediately.</li>
           <li>Win by lining up all three of your pawns horizontally, vertically, or diagonally.</li>
           <li>If the same board with the same player to move appears three times, the match is a draw.</li>
           <li>The starting player alternates after every completed match.</li>
