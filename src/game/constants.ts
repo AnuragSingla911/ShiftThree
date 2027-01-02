@@ -3,6 +3,7 @@ import type { Board, Player } from './types.ts'
 export const BOARD_SIZE = 9
 export const PAWNS_PER_PLAYER = 3
 export const TURN_DURATION_MS = 20000
+export const TURN_LIMIT_OPTIONS: ReadonlyArray<5 | 10 | 20 | 0> = [5, 10, 20, 0]
 export const URGENT_THRESHOLD_MS = 2000
 export const REPETITION_LIMIT = 3
 

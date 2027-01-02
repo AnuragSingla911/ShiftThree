@@ -49,8 +49,17 @@ export interface Scoreboard {
   draws: number
 }
 
+export type PlayMode = 'local' | 'computer'
+
+export type Difficulty = 'easy' | 'standard' | 'expert'
+
+export type TurnLimit = 5 | 10 | 20 | 0
+
 export interface Preferences {
   scoreboard: Scoreboard
   soundEnabled: boolean
   nextStarter: Player
+  playMode: PlayMode
+  difficulty: Difficulty
+  turnLimit: TurnLimit
 }

@@ -5,6 +5,7 @@ interface BoardProps {
   game: GameState
   validDestinations: number[]
   onCellClick: (index: number) => void
+  locked?: boolean
 }
 
 function slideOffset(from: number, to: number): { x: number; y: number } {
@@ -26,7 +27,7 @@ function lineGeometry(line: readonly [number, number, number]) {
   return { start: point(line[0]), end: point(line[2]) }
 }
 
-export function Board({ game, validDestinations, onCellClick }: BoardProps) {
+export function Board({ game, validDestinations, onCellClick, locked = false }: BoardProps) {
   const winning = new Set(game.winningLine ?? [])
   const destinations = new Set(validDestinations)
   const line = game.winningLine ? lineGeometry(game.winningLine) : null
@@ -63,7 +64,7 @@ export function Board({ game, validDestinations, onCellClick }: BoardProps) {
                 .filter(Boolean)
                 .join(' ')}
               onClick={() => onCellClick(index)}
-              disabled={game.status !== 'playing'}
+              disabled={game.status !== 'playing' || locked}
               aria-label={label}
             >
               {cell ? (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { TURN_DURATION_MS } from './constants.ts'
-import { isTurnExpired, isUrgent, remainingTurnMs, timerProgress } from './timer.ts'
+import { displaySeconds, isTurnExpired, isUrgent, remainingTurnMs, timerProgress } from './timer.ts'
 
 describe('turn timer', () => {
   it('counts down from twenty seconds', () => {
@@ -26,5 +26,12 @@ describe('turn timer', () => {
     expect(timerProgress(20000)).toBe(1)
     expect(timerProgress(10000)).toBe(0.5)
     expect(timerProgress(0)).toBe(0)
+  })
+
+  it('rounds the visible countdown upward so 0.0 is never shown while time remains', () => {
+    expect(displaySeconds(40)).toBe('0.1')
+    expect(displaySeconds(100)).toBe('0.1')
+    expect(displaySeconds(101)).toBe('0.2')
+    expect(displaySeconds(0)).toBe('0.0')
   })
 })
