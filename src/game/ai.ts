@@ -1,5 +1,4 @@
 import {
-  applyCellClick,
   emptyCells,
   findWinner,
   movePawn,
@@ -203,9 +202,5 @@ export function chooseComputerAction(
 }
 
 export function previewComputerAction(state: GameState, action: ComputerAction): GameState {
-  if (action.kind === 'place') {
-    return applyCellClick(state, action.index)
-  }
-  const selected = applyCellClick(state, action.from)
-  return applyCellClick(selected, action.to)
+  return applyComputerAction(state, action)
 }

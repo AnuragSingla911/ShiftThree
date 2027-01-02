@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyComputerAction, chooseComputerAction, listComputerActions } from './ai.ts'
+import { applyComputerAction, chooseComputerAction, listComputerActions, previewComputerAction } from './ai.ts'
 import { applyCellClick, startMatch } from './engine.ts'
 import type { Board, GameState, Player } from './types.ts'
 
@@ -49,6 +49,16 @@ describe('computer opponent', () => {
     expect(action?.kind).toBe('move')
     const next = applyComputerAction(state, action!)
     expect(next.winner).toBe('O')
+  })
+
+  it('completes a movement after the pawn is already selected', () => {
+    const board: Board = ['X', 'O', 'X', 'O', null, 'X', 'O', null, null]
+    const state = { ...movementState(board, 'O'), selectedIndex: 3 }
+    const next = previewComputerAction(state, { kind: 'move', from: 3, to: 8 })
+    expect(next.board[3]).toBeNull()
+    expect(next.board[8]).toBe('O')
+    expect(next.currentPlayer).toBe('X')
+    expect(next.selectedIndex).toBeNull()
   })
 
   it('never returns an illegal action', () => {

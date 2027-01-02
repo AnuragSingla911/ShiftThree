@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { TURN_DURATION_MS } from '../game/constants.ts'
-import { chooseComputerAction, previewComputerAction } from '../game/ai.ts'
+import { applyComputerAction, chooseComputerAction } from '../game/ai.ts'
 import {
   applyCellClick,
   applyTimeout,
@@ -359,16 +359,13 @@ export function useShiftThree() {
         if (latest.turnId !== turnId || latest.status !== 'playing') {
           return
         }
-        const next = previewComputerAction(
-          action.kind === 'move' ? { ...current, selectedIndex: action.from } : current,
-          action,
-        )
-        if (next.board === current.board && next.status === current.status) {
+        const next = applyComputerAction(latest, action)
+        if (next === latest || (next.board === latest.board && next.status === latest.status)) {
           setComputerThinking(false)
           return
         }
         soundEngine.play(action.kind === 'place' ? 'place' : 'move')
-        commitGame(next, current)
+        commitGame(next, latest)
         setComputerThinking(false)
       }, action.kind === 'move' ? 340 : 80)
 
