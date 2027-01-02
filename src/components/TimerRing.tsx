@@ -1,18 +1,26 @@
 import { TURN_DURATION_MS } from '../game/constants.ts'
-import { timerProgress } from '../game/timer.ts'
+import { displaySeconds, timerProgress } from '../game/timer.ts'
 
 interface TimerRingProps {
   remainingMs: number
   active: boolean
   urgent: boolean
+  unlimited?: boolean
+  durationMs?: number
 }
 
 const RADIUS = 54
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
-export function TimerRing({ remainingMs, active, urgent }: TimerRingProps) {
-  const progress = active ? timerProgress(remainingMs) : 0
-  const seconds = active ? Math.max(0, remainingMs / 1000) : 0
+export function TimerRing({
+  remainingMs,
+  active,
+  urgent,
+  unlimited = false,
+  durationMs = TURN_DURATION_MS,
+}: TimerRingProps) {
+  const progress = active && !unlimited ? timerProgress(remainingMs, durationMs) : unlimited && active ? 1 : 0
+  const seconds = active && !unlimited ? displaySeconds(remainingMs) : unlimited && active ? '∞' : '—'
   const offset = CIRCUMFERENCE * (1 - progress)
 
   return (
@@ -29,11 +37,15 @@ export function TimerRing({ remainingMs, active, urgent }: TimerRingProps) {
         />
       </svg>
       <div className="timer-readout">
-        <span className="timer-value">{active ? seconds.toFixed(1) : '—'}</span>
-        <span className="timer-label">{active ? 'seconds' : 'ready'}</span>
+        <span className="timer-value">{seconds}</span>
+        <span className="timer-label">{active ? (unlimited ? 'unlimited' : 'seconds') : 'ready'}</span>
       </div>
       <span className="sr-only">
-        {active ? `${seconds.toFixed(1)} seconds remaining of ${TURN_DURATION_MS / 1000}` : 'Timer idle'}
+        {active
+          ? unlimited
+            ? 'Unlimited turn time'
+            : `${seconds} seconds remaining of ${durationMs / 1000}`
+          : 'Timer idle'}
       </span>
     </div>
   )

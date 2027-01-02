@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_PREFERENCES, parsePreferences } from './persistence.ts'
+import { DEFAULT_PREFERENCES, loadPreferences, parsePreferences, savePreferences } from './persistence.ts'
 
 describe('preference persistence', () => {
   it('returns defaults for missing or invalid data', () => {
@@ -12,7 +12,20 @@ describe('preference persistence', () => {
     })
   })
 
-  it('restores scoreboard, sound, and next starter', () => {
+  it('falls back to defaults when storage throws', () => {
+    const throwing = {
+      getItem() {
+        throw new Error('blocked')
+      },
+      setItem() {
+        throw new Error('blocked')
+      },
+    }
+    expect(loadPreferences(throwing)).toEqual(DEFAULT_PREFERENCES)
+    expect(() => savePreferences(DEFAULT_PREFERENCES, throwing)).not.toThrow()
+  })
+
+  it('restores scoreboard, sound, mode, difficulty, and next starter', () => {
     const parsed = parsePreferences(
       JSON.stringify({
         scoreboard: { X: 4, O: 2, draws: 1 },
@@ -24,6 +37,9 @@ describe('preference persistence', () => {
       scoreboard: { X: 4, O: 2, draws: 1 },
       soundEnabled: false,
       nextStarter: 'O',
+      playMode: 'computer',
+      difficulty: 'standard',
+      turnLimit: 20,
     })
   })
 })

@@ -18,3 +18,14 @@ export function timerProgress(remainingMs: number, durationMs = TURN_DURATION_MS
   }
   return Math.min(1, Math.max(0, remainingMs / durationMs))
 }
+
+export function displaySeconds(remainingMs: number): string {
+  if (remainingMs <= 0) {
+    return '0.0'
+  }
+  return (Math.ceil(remainingMs / 100) / 10).toFixed(1)
+}
+
+export function turnLimitToMs(turnLimit: number): number | null {
+  return turnLimit > 0 ? turnLimit * 1000 : null
+}
